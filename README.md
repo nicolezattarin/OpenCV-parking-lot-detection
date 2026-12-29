@@ -1,11 +1,15 @@
+<p align="center">
+  <img src="assets/cover.png" alt="Cover: a miniature parking lot with free and busy bays outlined in different colours" width="100%" />
+</p>
+
 # OpenCV parking lot detection
  
-We provide a possible strategy for detecting parking lots in a given camera image, the design is based on [OpenCV](https://opencv.org/) and a CNN classifier implementedn using [TensorFlow](https://www.tensorflow.org/).
+We provide a possible strategy for detecting parking lots in a given camera image, the design is based on [OpenCV](https://opencv.org/) and a CNN classifier implemented using [TensorFlow](https://www.tensorflow.org/).
 
-The code i adapted to analyze images coming from [CNRPark+EXT](http://cnrpark.it) dataset, and [Parking Lot database](https://web.inf.ufpr.br/vri/databases/parking-lot-database/).
+The code is adapted to analyze images coming from [CNRPark+EXT](http://cnrpark.it) dataset, and [Parking Lot database](https://web.inf.ufpr.br/vri/databases/parking-lot-database/).
 
 ## Typical workflow
-The src folder contains the code for the classifier, pre- and post-processing of images,data are meant to be saved in the parent directory.
+The src folder contains the code for the classifier, pre- and post-processing of images; data are meant to be saved in the parent directory.
 A typical workflow follows.
 
 ### CNR DATASET
@@ -37,14 +41,14 @@ Once the images are ready, you need to eventually train the classifier:
 cd src/CNNClassifier
 python trainingCNR.py --epochs <epochs> --batch_size <batch_size> --load False --save True
 ```
-make sure that the first time you run the script the flag save is True, this allows to prepare data in the correct way for the generator to work, after the first time it is recommendend to set it to False for time complexity reasons.
+Make sure that the `--save` flag is True the first time you run the script, so that the data are prepared in the correct way for the generator. After the first time, it is recommended to set it to False to save time.
 
 Then, you can perform the actual detection:
 ```
 python classificationCNR.py --camera_number <camera_number> --weather <weather> 
 			    --rot  <flag_rotation> --eq  <flag_equalization> --blur <flag_blur>
 ```
-with the parameters that can be retrieved by simply running `python classificationCNR.py --h`.
+with the parameters that can be retrieved by simply running `python classificationCNR.py -h`.
 
 Finally, you can have a direct access to results with a final post-processing:
 ```
@@ -63,18 +67,18 @@ wget http://www.inf.ufpr.br/vri/databases/PKLot.tar.gz
 gunzip  PKLot.tar.gz
 ```
 
-A similar path can be followed to process images from Pklot, but in this case it is recomended to reduce the amount of data to prcess by running first:
+A similar path can be followed to process images from Pklot, but in this case it is recommended to reduce the amount of data to process by running first:
 ```
 # for each camera and weather condition run
 # since the dataset is 4.6GB, consider a subset of it 
-reduce_xml_parser.py 
+python src/reduce_xml_parser.py 
 		  --ndata <ndata>
  		  --camera_number <camera_number> 
 		  --weather <weather>
 ```
 
 ## Results
-Let us first providea proof of the performances of the implemented CNN classifier. The following figure shows the history for train, test and validation accuracy/loss of a model trained with 10 epochs and batch size 32.
+Let us first provide a proof of the performances of the implemented CNN classifier. The following figure shows the history for train, test and validation accuracy/loss of a model trained with 10 epochs and batch size 32.
 
 <p align="center">
   <img src="figs/10_epochs_32_batch_history.png" width="500" />
@@ -94,7 +98,7 @@ The following figure shows the distribution of confidence scores for the detecte
   <img src="figs/confidence_none.png" width="750" />
 </p>
 
-***Requirements***
+## Requirements
 
 Main requirements are:
 
@@ -102,5 +106,5 @@ Main requirements are:
 - Tensorflow >= 2.5
 - OpenCV 4.5
 
-Other minor python packages that we use are: pandas, numpy, os, argparse, waring, matplotlib, seaborn, tensorboard, errno, cv2
+Other minor python packages that we use are: pandas, numpy, os, argparse, warnings, matplotlib, seaborn, tensorboard, errno, cv2
 
