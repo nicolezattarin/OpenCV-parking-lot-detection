@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover.png" alt="Outlines of parking spaces seen by a camera, busy ones in black and free ones in red" width="100%" />
+  <img src="assets/cover.png" alt="Cover: a miniature parking lot with free and busy bays outlined in different colours" width="100%" />
 </p>
 
 # OpenCV parking lot detection
